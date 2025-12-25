@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Raspberry Pi WiFi Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input { margin: 5px 0; padding: 5px; }
+        label { display: block; margin-top: 10px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>WiFi Manager</h1>
+    {% if message %}
+        <p class="{{ 'error' if error else '' }}">{{ message }}</p>
+    {% endif %}
+    
+    <form method="POST" action="/">
+        <label>
+            <input type="radio" name="mode" value="ap" {% if mode=='ap' %}checked{% endif %}> Access Point Mode
+        </label>
+        <label>
+            <input type="radio" name="mode" value="client" {% if mode=='client' %}checked{% endif %}> Connect to WiFi
+        </label>
+
+        <div>
+            <label>SSID:</label>
+            <input type="text" name="ssid" required>
+        </div>
+        <div>
+            <label>Password:</label>
+            <input type="password" name="password" required>
+        </div>
+        <div>
+            <label>Confirm Password:</label>
+            <input type="password" name="password_confirm" required>
+        </div>
+        
+        <button type="submit">Apply</button>
+    </form>
+</body>
+</html>
